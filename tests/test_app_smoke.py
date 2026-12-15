@@ -5,7 +5,8 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
-PAGES = ["views/overview.py", "views/screener.py", "views/performance.py", "views/deal_lab.py"]
+PAGES = ["views/home.py", "views/overview.py", "views/screener.py", "views/performance.py",
+         "views/deal_lab.py", "views/ask.py"]
 
 
 @pytest.mark.parametrize("page", PAGES)
@@ -50,5 +51,38 @@ def test_page_renders_in_private_mode(page, tmp_path, monkeypatch):
     assert not at.exception, at.exception
     at.switch_page(page).run()
     assert not at.exception, [e.message for e in at.exception]
-    if page != "views/deal_lab.py":
+    if page not in ("views/deal_lab.py", "views/home.py"):
         assert any("Private dataset" in m.value for m in at.markdown)
+
+
+def test_memo_button_produces_pdf():
+    at = AppTest.from_file(APP, default_timeout=120)
+    at.run()
+    at.switch_page("views/deal_lab.py").run()
+    btn = [b for b in at.button if b.label == "Build IC memo (PDF)"]
+    assert btn, "memo button missing"
+    btn[0].click().run()
+    assert not at.exception, [e.message for e in at.exception]
+    key, pdf = at.session_state["nq_memo"]
+    assert pdf[:4] == b"%PDF"
+
+
+def test_ask_page_with_key_runs_agent(monkeypatch):
+    from engine import ai_agent
+    calls = []
+
+    def fake_ask(question, df, synthetic, client, model, history=None):
+        calls.append(question)
+        return ai_agent.Answer("Technology had the most deals.",
+                               [ai_agent.Step("query_deals", {"sql": "SELECT 1"}, "1", None)])
+
+    monkeypatch.setattr(ai_agent, "ask", fake_ask)
+    at = AppTest.from_file(APP, default_timeout=60)
+    at.secrets["ANTHROPIC_API_KEY"] = "test-key"
+    at.run()
+    at.switch_page("views/ask.py").run()
+    at.session_state["nq_pending"] = "Which sector had the most deals?"
+    at.run()
+    assert not at.exception, [e.message for e in at.exception]
+    assert calls == ["Which sector had the most deals?"]
+    assert any("Technology had the most deals." in m.value for m in at.markdown)

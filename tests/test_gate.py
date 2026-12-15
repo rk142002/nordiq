@@ -43,7 +43,7 @@ def test_without_key_shows_landing_only(monkeypatch):
     assert not at.exception
     text = " ".join(m.value for m in at.markdown)
     assert "Private demo" in text
-    assert "Nordic deal universe" not in text   # no page content rendered
+    assert "What the research found" not in text   # no page content rendered
 
 
 def test_with_key_opens_app(monkeypatch):
@@ -53,4 +53,4 @@ def test_with_key_opens_app(monkeypatch):
     assert not at.exception
     text = " ".join(m.value for m in at.markdown)
     assert "Private demo" not in text
-    assert "Nordic deal universe" in text
+    assert "What the research found" in text

@@ -1,0 +1,24 @@
+{
+  "_comment": "Headline results of the BSc thesis (frozen run A, number register). Edit or delete this file to change what the Home page says about the research. Without this file the Home page shows only the question and the sample.",
+  "source": "BSc thesis, Aalto University School of Business (2026)",
+  "question": "Do acquirers trading near their 52-week high make better acquisitions?",
+  "sample": {"screened": 19430, "control_deals": 1771, "base": 606, "regression": 438, "parents": 273, "period": "2005-2022"},
+  "findings": [
+    {
+      "value": "+2.1 pp",
+      "label": "higher post-deal abnormal operating profitability for a one-standard-deviation higher RPR",
+      "detail": "Performance-matched abnormal OROA on RPR: 0.124 (t = 2.54, 95% CI 0.028 to 0.220), N = 438, standard errors clustered by ultimate parent; conditional on pre-deal profitability, firm and deal controls."
+    },
+    {
+      "value": "n.s.",
+      "label": "no statistically significant link between RPR and the announcement-day market reaction",
+      "detail": "CAR[-5,+1] on RPR with full controls: -0.03 (t = -0.60), N = 527. The estimate is imprecise, so it does not rule out an effect."
+    },
+    {
+      "value": "?",
+      "label": "Is the 52-week high telling us about the firm, or about the deal?",
+      "detail": "Matched non-acquirers show a similar slope in parsimonious specifications; with full controls the slope is larger for acquirers. The evidence on an acquirer-specific effect is mixed."
+    }
+  ],
+  "caveat": "Associations, not causal effects. Raw quintile means differ little (Q5 minus Q1: +0.14 pp); the gradient appears after conditioning and comes mostly from the lowest-RPR acquirers."
+}

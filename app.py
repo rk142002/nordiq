@@ -16,10 +16,12 @@ gate.enforce()  # hosted demo opens only with the link key; local runs are never
 st.logo("assets/nordiq_wordmark.svg", size="large", icon_image="assets/nordiq_icon.svg")
 
 nav = st.navigation([
-    st.Page("views/overview.py", title="Overview", icon=":material/dashboard:", default=True),
+    st.Page("views/home.py", title="Home", icon=":material/home:", default=True),
+    st.Page("views/overview.py", title="Overview", icon=":material/dashboard:"),
     st.Page("views/screener.py", title="Deal Screener", icon=":material/filter_alt:"),
     st.Page("views/performance.py", title="Performance", icon=":material/monitoring:"),
     st.Page("views/deal_lab.py", title="Deal Lab", icon=":material/calculate:"),
+    st.Page("views/ask.py", title="Ask NORDIQ", icon=":material/forum:"),
 ], position="top")
 
 with st.sidebar:

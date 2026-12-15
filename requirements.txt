@@ -1,5 +1,9 @@
-streamlit>=1.50,<2
+streamlit>=1.68,<2
 plotly>=6.0
+reportlab>=4.0
+matplotlib>=3.8
+anthropic>=0.40
+pydeck>=0.9
 pandas>=2.2
 numpy>=1.26
 scipy>=1.11
