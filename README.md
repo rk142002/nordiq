@@ -12,6 +12,9 @@ LBO.
 > **Data notice.** The public demo runs on a **synthetic** dataset with invented company names. The
 > thesis uses licensed LSEG Workspace data, which is never stored in this repository. Aggregate sample
 > counts from the thesis (the screening funnel) are shown because they are my own derived statistics.
+> The hosted demo is shared by private link: it opens only with the key in the URL. Only a SHA-256
+> hash of that key is stored here (`config/access.json`); local runs are never gated, and
+> `NORDIQ_FORCE_GATE=1` previews the gate locally.
 
 ## Modules
 

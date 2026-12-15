@@ -5,13 +5,14 @@ Run:  streamlit run app.py
 import streamlit as st
 
 from engine import data_loader
-from ui import state, theme
+from ui import gate, state, theme
 
 HAS_PRIVATE = data_loader.private_path() is not None
 
 st.set_page_config(page_title="NORDIQ · Nordic M&A Intelligence", page_icon="assets/nordiq_icon.svg",
                    layout="wide", initial_sidebar_state="expanded" if HAS_PRIVATE else "collapsed")
 theme.inject_css()
+gate.enforce()  # hosted demo opens only with the link key; local runs are never gated
 st.logo("assets/nordiq_wordmark.svg", size="large", icon_image="assets/nordiq_icon.svg")
 
 nav = st.navigation([
