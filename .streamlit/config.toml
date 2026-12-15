@@ -1,0 +1,20 @@
+[theme]
+base = "dark"
+primaryColor = "#338ced"
+backgroundColor = "#0f1115"
+secondaryBackgroundColor = "#14171c"
+textColor = "#e8eaed"
+borderColor = "#262a31"
+showWidgetBorder = true
+baseRadius = "small"
+font = "sans-serif"
+dataframeHeaderBackgroundColor = "#1a1e24"
+
+[theme.sidebar]
+backgroundColor = "#0c0e12"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

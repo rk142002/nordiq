@@ -1,0 +1,22 @@
+{
+  "_comment": "Sample construction of the underlying BSc thesis (frozen run A). Aggregate counts only, no licensed records. Source: thesis Table 1 and the sample waterfall.",
+  "title": "Thesis sample construction (LSEG Workspace, 2005-2022)",
+  "steps": [
+    {"step": "Nordic acquirer deals, ultimate parent with RIC", "deals": 19430},
+    {"step": "Listed acquirer", "deals": 16702},
+    {"step": "Completed", "deals": 12881},
+    {"step": "Announced 2005-2022", "deals": 11482},
+    {"step": "Effective by 2022-12-31", "deals": 11340},
+    {"step": "Merger / acquisition of majority interest", "deals": 4275},
+    {"step": "Deal value >= EUR 1m", "deals": 1798},
+    {"step": "Control transfer (<50% -> >=50%)", "deals": 1771},
+    {"step": "Domestic quote line, >= 200 prices", "deals": 1600},
+    {"step": "RPR window available", "deals": 1599},
+    {"step": "Source and mapping checks", "deals": 1595},
+    {"step": "Excl. financials, utilities, real estate", "deals": 1291},
+    {"step": "Deal value and market cap available", "deals": 1256},
+    {"step": "Relative size >= 5%", "deals": 722},
+    {"step": "Total assets >= EUR 10m (base sample)", "deals": 606},
+    {"step": "Operating-performance regression sample", "deals": 438}
+  ]
+}

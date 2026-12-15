@@ -1,0 +1,32 @@
+{
+  "_comment": "Maps NORDIQ canonical names to the column names of the thesis file data/private/final_sample.csv (frozen run A). Each value is a list of candidate names; the loader uses the first one present. Dummies are converted to categories by the loader. Edit this file if your column names differ.",
+  "columns": {
+    "deal_id": ["deal_id", "SDC Deal No", "Deal Number"],
+    "cluster_id": ["cluster_id", "ultimate_parent", "UP RIC"],
+    "year": ["year"],
+    "announce_date": ["ann_date", "Date Announced"],
+    "completion_date": ["eff_date", "Date Effective"],
+    "acquirer": ["Acquiror Full Name", "Acquiror Name", "acquirer_name", "acquirer"],
+    "target": ["Target Full Name", "Target Name", "target_name", "target"],
+    "acquirer_country": ["market", "Acquiror Nation", "acquirer_nation"],
+    "target_country": ["Target Nation", "target_nation"],
+    "sector": ["sector", "TRBC Economic Sector"],
+    "cross_border": ["cross_border"],
+    "deal_value_eur_m": ["Deal Value (EUR mil)", "deal_value"],
+    "rel_size": ["rel_size"],
+    "rpr": ["rpr"],
+    "rpr_quintile": ["rpr_q", "rpr_quintile"],
+    "car_m5_p1": ["car_m5_p1"],
+    "ia_oroa_pre": ["ia_roa_pre"],
+    "ia_oroa_post": ["ia_roa_post"],
+    "pm_abn_oroa_post": ["ab_roa_post"],
+    "ln_mcap": ["ln_mcap"],
+    "leverage": ["leverage"],
+    "mtb": ["mb"],
+    "runup": ["runup_12m"]
+  },
+  "dummies": {
+    "target_status": {"Public": "public_target", "Subsidiary": "subsidiary_target", "_else": "Private"},
+    "payment": {"Stock": "stock_only", "Mixed": "mixed_pay", "Other/unknown": "pay_other_unknown", "_else": "Cash"}
+  }
+}
